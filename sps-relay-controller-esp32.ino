@@ -51,7 +51,7 @@ void sendData() {
 
   for (int x = 0; x < 6; x++) {
     delay(100);
-    Serial.println(digitalRead(relay_pins[x]));
+    //Serial.println(digitalRead(relay_pins[x]));
     myData.state[x] = digitalRead(relay_pins[x]);
   }
 
@@ -125,8 +125,7 @@ void handleCommand(String cmd) {
 
     return;
   }
-
-  if (cmd.startsWith("SET ")) {
+if (cmd.startsWith("SET ")) {
     int parsed[6];
     if (!parseSixBits(cmd.substring(4), parsed)) {
       RelayLink.print("ERR\n");
@@ -136,35 +135,23 @@ void handleCommand(String cmd) {
 
     for (int i = 0; i < 6; i++) {
       relayStates[i] = parsed[i];
+      digitalWrite(relay_pins[i], relayStates[i]);
     }
 
-    // Optional: mirror to real GPIO pins here when ready.
-
-    for (int x = 0; x < 6; x++) {
-
-      digitalWrite(relay_pins[x], relayStates[x]);
-    }
-
-    sendData();
-    printStatesToConsole("SET");
     RelayLink.print("OK\n");
+    printStatesToConsole("SET");
+    sendData();
     return;
   }
 
   if (cmd.startsWith("CHAN 6")) {
-
     int comma = cmd.indexOf(',', 0);
     String token = cmd.substring(comma + 1);
     int state = token.toInt();
 
-    Serial.print("Chan 6 Token: ");
-    Serial.println(token);
-    Serial.print("Chan 6 State: ");
-    Serial.println(state);
-
     setAll(state);
-    sendData();
     RelayLink.print("OK\n");
+    sendData();
     return;
   }
 
