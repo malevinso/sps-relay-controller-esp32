@@ -4,12 +4,13 @@
 
 
 
-const int relay_pins[7] = { 1, 2, 3, 4, 5, 6 };
+const int relay_pins[7] = { 0, 1, 2, 21, 22, 23 };  // xiao c6
+//const int relay_pins[6] =  { 8, 9, 10, 11, 12, 13 };  // esp32-s3 dkc1
 int relayStates[7] = { 0, 0, 0, 0, 0, 0, 0 };
 
 HardwareSerial RelayLink(1);
-static const int LINK_RX = 44;  // Connect to ESP32 RELAY_UART_TX (17)
-static const int LINK_TX = 43;  // Connect to ESP32 RELAY_UART_RX (18)
+static const int LINK_RX = 17;  
+static const int LINK_TX = 16;  
 static const uint32_t LINK_BAUD = 115200;
 
 typedef struct struct_update {
